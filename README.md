@@ -189,21 +189,3 @@ These requirements define clocking, reset, interface and control behavior of the
 | HW-019 | Illegal encodings and addresses outside `0x0000`–`0x00FF` shall enter FAULT without performing the offending instruction's register or memory write. |
 | HW-020 | Reset shall cancel any unfinished instruction or CPU-side memory/FPU request without committing it. A memory write already completed before reset cannot be undone. |
 
-## 8. RTL modules
-
-| Module | Responsibility |
-|---|---|
-| `cpu_top.sv` | Core integration and external ports |
-| `control_fsm.sv` | Multicycle instruction sequencing |
-| `decoder.sv` | Instruction fields and opcode decoding |
-| `pc_unit.sv` | PC register, next address and address validation |
-| `regfile.sv` | Integer register bank |
-| `fp_regfile.sv` | FP16 register bank |
-| `alu.sv` | Integer operations and flags |
-| `fpu.sv` | FP16 operation control and result interface |
-| `fp16_addsub.sv` | FP16 addition and subtraction |
-| `fp16_mul.sv` | FP16 multiplication |
-| `lfsr.sv` | Pseudorandom number generation |
-| `memory_if.sv` | Instruction and data memory handshake |
-
-The main RTL is synthesizable SystemVerilog. Basic standalone testbenches and short test programs are kept separately from the RTL. The instruction encodings, FP16 behavior, interfaces and hardware requirements in this document define the implementation contract.
